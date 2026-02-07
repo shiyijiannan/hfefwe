@@ -45,9 +45,10 @@ li a{
 }
 .right1{
     width: 35%;
-    height: 500px;
+    height: 600px;
     background-color: lightpink;
     border-radius: 30px;
+    position: relative;
 }
 .left1{
     width: 20%;
@@ -71,8 +72,8 @@ li a{
     height: 80%;
     object-fit: cover;
     position: absolute;
-    top: 0;
-    left: 0;
+    top: 30px;
+    left: 70px;
     opacity: 0;
     transition: opacity 1s ease-in-out;
 }
@@ -93,12 +94,33 @@ li a{
     width: 12px;
     height: 12px;
     border-radius: 50%;
-    background-color: white;
+    background-color: pink;
     cursor: pointer;
     transition: all 0.3s ease;
 }
 .spotlight.active{
-    background-color: lightpink;
+    background-color: white;
     transform: scale(1.2);
-
+}
+.banner-box.banner-img{
+    position: fixed;
+}
+.shopcar1{
+    width: 310px;
+    height: 0;
+    background-color: white;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    position: absolute;
+    right: 0;
+    top: 40px;
+    color: lightpink;
+    overflow: hidden;
+    transition: all 0.3s;
+    line-height: 100px;
+}
+.car1:hover>.shopcar1{
+    height: 120px;
+}
+a{
+    text-decoration: none;
 }

@@ -16,16 +16,17 @@
             </li>
         </ul>
         <ul class="right">
-            <ul>
-                <li>
-
-                </li>
-            </ul>
+            <li class="car1">
+                <a href="#">
+                    购物车
+                </a>
+                <div class="shopcar1">
+                    暂无商品
+                </div>
+            </li>
         </ul>
     </div>
-    <div class="bank">
-
-    </div>
+    <div class="bank"></div>
     <div style="display: flex;justify-content: space-between;width: 100%;">
         <!--左侧盒子-->
         <div class="left1">
@@ -34,26 +35,62 @@
         <!--右侧盒子-->
         <div class="right1">
                 <div class="banner-box">
-                    <img class="banner-img active" src="少女娃娃.png">
-                    <img class="banner-img" src="樱花.png">
-                    <img class="banner-img" src="行李箱.png">
-                    <img class="banner-img" src="流萤.png">
+                    <img class="banner-img active" src="少女娃娃.png" alt="#">
+                    <img class="banner-img" src="樱花.png" alt="#">
+                    <img class="banner-img" src="行李箱.png" alt="#">
+                    <img class="banner-img" src="流萤.png" alt="#">
+                    <div style=";height: 100%;width: 100%">
+                        <a style="position: absolute;top: 520px;left: 43%;color: white;font-size: 20px"
+                           href="https://ai.taobao.com/search/index.htm?_v=d&spm=a2e1u.27659560.search.1&key=%E7%B1%B3%E5%93%88%E6%B8%B8
+                           mihoyo%E6%97%97%E8%88%B0%E5%BA%97&pid=mm_5539777028_3063500466_115725900203&union_lens=recoveryid%3A189866884_0%401770477605521%3Bpre
+                           pvid%3A201_33.44.149.39_12560809_1770477605798&rootPageId=20150318020018244&tkSid=1770477003117_554125710_0.0"
+                        target="_blank">
+                            更多商品=>
+                        </a>
+                    </div>
                 </div>
                 <div class="spot">
-                    <span class="spotlight active" data-index="1">
-
-                    </span>
-                    <span class="spotlight" data-index="2">
-
-                    </span>
-                    <span class="spotlight" data-index="3">
-
-                    </span>
-                    <span class="spotlight" data-index="4">
-                    </span>
+                    <span class="spotlight active" data-index="1"></span>
+                    <span class="spotlight" data-index="2"></span>
+                    <span class="spotlight" data-index="3"></span>
+                    <span class="spotlight" data-index="4"></span>
                 </div>
-
         </div>
     </div>
+    <script>
+        const images = document.querySelectorAll(".banner-img");
+        const spots = document.querySelectorAll(".spotlight");
+        let currentIndex = 0;
+        let timer = null;
+        function switchBanner(index) {
+            images.forEach(img => img.classList.remove("active"));
+            spots.forEach(spot => spot.classList.remove("active"));
+            images[index].classList.add("active");
+            spots[index].classList.add("active");
+            currentIndex = index;
+        }
+        function startBanner() {
+            clearInterval(timer);
+            timer = setInterval(() => {
+                currentIndex = (currentIndex + 1) % images.length;
+                switchBanner(currentIndex);
+            }, 3000);
+        }
+        spots.forEach(spot => {
+            spot.addEventListener("click", () => {
+                const index = parseInt(spot.dataset.index);
+                switchBanner(index);
+                startBanner();
+            });
+        });
+        startBanner();
+        const bannerContainer = document.querySelector(".right1");
+        bannerContainer.addEventListener("mouseenter", () => {
+            clearInterval(timer);
+        });
+        bannerContainer.addEventListener("mouseleave", () => {
+            startBanner();
+        });
+    </script>
 </body>
 </html>
