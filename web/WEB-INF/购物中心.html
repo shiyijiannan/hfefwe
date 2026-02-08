@@ -30,11 +30,27 @@
     <div style="display: flex;justify-content: space-between;width: 100%;">
         <!--左侧盒子-->
         <div class="left1">
+            <div class="class1">
+                <ul style="list-style-type: none;padding-left: 0">
+                    <li>
+                        <a class="A" href="#">手办模型</a>
+                        <div class="l">
 
+                        </div>
+                    </li>
+                    <li><a class="A" href="#">谷子物料</a></li>
+                    <li><a class="A" href="#">时尚衣装</a></li>
+                    <li><a class="A" href="#">生活家居</a></li>
+                    <li><a class="A" href="#">数码产品</a></li>
+                </ul>
+            </div>
         </div>
         <!--右侧盒子-->
         <div class="right1">
                 <div class="banner-box">
+
+                    <div class="banner-text"></div>
+
                     <img class="banner-img active" src="少女娃娃.png" alt="#">
                     <img class="banner-img" src="樱花.png" alt="#">
                     <img class="banner-img" src="行李箱.png" alt="#">
@@ -60,6 +76,13 @@
     <script>
         const images = document.querySelectorAll(".banner-img");
         const spots = document.querySelectorAll(".spotlight");
+        const bannerTexts = [
+            "少女娃娃 - 还原度超高",
+            "八重樱可动手办 - 崩坏三官方周边",
+            "派蒙主题行李箱 - 出行必备好物",
+            "流萤手办 - 星穹铁道官方周边"
+        ];
+        const textContainer = document.querySelector(".banner-text");
         let currentIndex = 0;
         let timer = null;
         function switchBanner(index) {
@@ -67,8 +90,10 @@
             spots.forEach(spot => spot.classList.remove("active"));
             images[index].classList.add("active");
             spots[index].classList.add("active");
+            textContainer.textContent = bannerTexts[index];
             currentIndex = index;
         }
+
         function startBanner() {
             clearInterval(timer);
             timer = setInterval(() => {
@@ -83,6 +108,7 @@
                 startBanner();
             });
         });
+        switchBanner(0);
         startBanner();
         const bannerContainer = document.querySelector(".right1");
         bannerContainer.addEventListener("mouseenter", () => {

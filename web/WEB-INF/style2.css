@@ -55,6 +55,9 @@ li a{
     height: 500px;
     background-color: lightpink;
     border-radius: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 .c1{
     width: 80%;
@@ -123,4 +126,39 @@ li a{
 }
 a{
     text-decoration: none;
+}
+.class1{
+    width: 80%;
+    height: 80%;
+}
+.class1>ul>li{
+    height: 80px;
+    line-height: 80px;
+    text-align: left;
+    padding-left: 30px;
+    font-size: 14px;
+}
+.class1>ul>li:hover{
+    background-image: url("托帕.webp");
+    background-size: 60px 60px;
+    background-repeat: no-repeat;
+    background-position: right;
+}
+.A{
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.banner-text {
+    position: absolute;
+    left: 70px;
+    bottom: 90px; /* 文字显示在图片下方偏上位置 */
+    width: 80%;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.5); /* 半透明背景，保证文字可读性 */
+    color: white;
+    font-size: 18px;
+    text-align: center;
+    box-sizing: border-box;
+    z-index: 10; /* 确保文字在最上层 */
 }
